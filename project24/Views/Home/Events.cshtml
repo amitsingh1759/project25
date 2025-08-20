@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Events";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+@using System.Data;
+@using System.Data.SqlClient;
+<h2 class="panel panel-heading text-center text-danger">Organize Events of 2023</h2>
+<hr style="height: 3px;background: forestgreen;width: 50%"><br /><br />
+<div class="col-sm-12">
+    <div class="col-sm-2"></div>
+    <div class="col-sm-8 pannel panel-body">
+    <div class="col-sm-12">
+        @{
+            DBManager db = new DBManager();
+            string cmd = "select * from tbl_Events";
+            DataTable dt = db.DisplayAllRecords(cmd);
+            if(dt.Rows.Count>0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++) 
+                {
+                   <div class="col-sm-12 panel panel-body" style="box-shadow:0px 0px 5px 0px grey">
+                       <input type="hidden" value="@dt.Rows[i]["eid"]" name="txtid" />txtid
+                       <h3>@dt.Rows[i]["name"]</h3>
+                       <img src="~/Content/Events/@dt.Rows[i]["picture"]" 
+                         style="height:100px" class="img img-responsive img-thumbnail" /><br />
+                       <span style="color:blue;" id="spshow">Description</span><br />
+                       <div class="col-sm-12 panel panel-body" style="min-height:100px;display:none" id="dvdescription">
+                           @dt.Rows[i]["description"]
+                       </div>
+                       <span class="fa fa-thumbs-up" style="font-size:30px">1</span><span class="fa fa-envelope" style="margin-left:30%;font-size:30px" data-toggle="modal" data-target="#myModal">Comments</span>&nbsp;
+                       <span class="total">@ViewBag.msg</span>
+                       Add Comment
+                       <input type="text" class="form-control" name="txtcomment" /><input type="button" class="btn btn-info comment" value="Add" />
+                   </div>  
+                }
+            }
+            else
+            {
+                <h3>No record found here</h3>
+            }
+        }
+    </div>
+    </div>
+    <div class="col-sm-2"></div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#spshow,.comment").css("cursor", "pointer");
+        $("#spshow").click(function () {
+            $("#dvdescription").slideDown(2000).show(2000);
+        })
+        //code for comment data
+        $(".comment").click(function () {
+            var id = $("input[name='txtid']").val();
+            var com = $("input[name='txtcomment']").val();
+            var lk = $(".fa-thumbs-up").text();
+            $.ajax({
+                type: "post",
+                url: "/Home/AddComment",
+                data: { Id: id, Com: com, Lk: lk },
+                success: function (data) {
+                    $("input[name='txtcomment']").val("");
+                }
+            })
+        })
+    })
+</script>
+<!-- Trigger the modal with a button -->
+<button type="button" class="btn btn-info btn-lg" data-toggle="modal" data-target="#myModal">Open Modal</button>
+
+<!-- Modal -->
+<div id="myModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Modal Header</h4>
+            </div>
+            <div class="modal-body">
+                @{
+                    string cmd1 = "select * from tbl_comment_like";
+                    DataTable dt2 = db.DisplayAllRecords(cmd1);
+                    if(dt.Rows.Count>0)
+                    {
+                        <ol start="1">
+                            @for(int i=0;i<dt2.Rows.Count;i++)
+                            {
+                                <li><span>@dt2.Rows[i]["comment"]</span><span style="margin-left:25%">@dt2.Rows[i]["cdate"]</span></li>
+                            }
+                        </ol>
+                    }
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+

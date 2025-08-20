@@ -1,0 +1,67 @@
+﻿@{
+    ViewBag.Title = "ViewLogin";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+@using System.Data;
+@using System.Data.SqlClient;
+@using project24.Models;
+
+<h3 class="text-center">View Login</h3>
+<hr style="background:orangered;width:60%; height:3px"/><br /><br />
+<div class="col-sm-12">
+    <div class="col-sm-2"></div>
+    <div class="col-sm-8">
+        @{
+            string cmd = "select * from tbl_login";
+            DBManager db = new DBManager();
+            DataTable dt = db.DisplayAllRecords(cmd);
+            if (dt.Rows.Count>0)
+            {
+                 <table class="table table-responsive">
+                    <tr style="background:orangered;color:white">
+                    <th>S.N</th><th>UserId</th><th>Password</th><th>Type</th><th>Count</th><th>Date</th><th>Status</th><th>Action</th>
+                     </tr>
+                     @for (int i = 0; i < dt.Rows.Count; i++) 
+                     {
+                         <tr>
+                             <td>@dt.Rows[i]["lid"]</td>
+                             <td>@dt.Rows[i]["userid"]</td>
+                             <td>@dt.Rows[i]["password"]</td>
+                             <td>@dt.Rows[i]["type"]</td>
+                             <td>@dt.Rows[i]["lcount"]</td>
+                             <td>@dt.Rows[i]["ldate"]</td>
+                             <td>@dt.Rows[i]["status"]</td>
+                             <td>
+                                 <span class="fa fa-check"></span>
+                                 <span class="fa fa-close"></span>
+                             </td>
+                         </tr>
+                     }
+                 </table>
+            } 
+            else
+            {
+                <h3>No Record</h3>
+            }            
+        }
+    </div>
+    <div class="col-sm-2"></div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(".fa-close").hide();
+        $(".fa-check").css({ "cursor": "pointer", "color": "orangered", "fontSize": "30px" });
+        $(".fa-check").click(function () {
+            var id = $(this).closest("tr").find(".td1").text();
+            $.ajax({
+                type: "post",
+                url: "/Admin/AllowBlock",
+                data: { Id: id },
+                success: function (data) {
+                    alert(data);
+                }
+            })
+        })
+    })
+</script>

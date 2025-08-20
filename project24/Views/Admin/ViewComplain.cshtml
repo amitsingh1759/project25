@@ -1,0 +1,53 @@
+﻿@{
+    ViewBag.Title = "ViewComplain";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+<h2>ViewComplain</h2>
+@using System.Data;
+@using System.Data.SqlClient;
+@using project24.Models;
+<div class="col-sm-12">
+    <div class="col-sm-1"></div>
+    <div class="col-sm-10 panel panel-body panel-primary ">
+        @{
+            string cmd = "select * from tbl_complain";
+            DBManager db = new DBManager();
+            DataTable dt = db.DisplayAllRecords(cmd);
+            if (dt.Rows.Count > 0)
+            {
+                <table class="table table-responsive">
+                    <tr>
+                        <th>S.N.</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                        <th>Delete</th>
+                    </tr>
+                    @for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        <tr>
+                            <td>@dt.Rows[i]["id"]</td>
+                            <td>@dt.Rows[i]["name"]</td>
+                            <td>@dt.Rows[i]["email"]</td>
+                            <td>@dt.Rows[i]["mobile"]</td>
+                            <td>@dt.Rows[i]["message"]</td>
+                            <td>@dt.Rows[i]["cdate"]</td>
+                            <td><a href="/Admin/MyResponse?res=@dt.Rows[i]["id"]"class="btn btn-info">Response</a> </td>
+                            <td><a href="/Admin/Del_complain?del=@dt.Rows[i]["id"]">
+                                <span class="fa fa-trash-o">Delete</span> 
+                            </a>
+                            <td>
+                                <form action="/Admin/ViewComplain" method="post">
+                                    <input type="submit" class="btn btn-info" value="View Response" /> 
+                                </form>
+                                </td>
+                        </tr>
+                    }
+                </table>
+            }
+        }
+    </div>
+</div>

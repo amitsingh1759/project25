@@ -1,0 +1,29 @@
+﻿@model project24.Models.Login
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+
+<h2 class="panel panel-heading text-center text-danger">Login</h2>
+<hr style="height: 3px;background: forestgreen;width: 50%"><br /><br />
+<div class="row">
+    <div class="col-sm-12 panel panel-body">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-4">
+             @using (Html.BeginForm("Login", "Home", FormMethod.Post))
+             {
+                 
+                    @Html.LabelFor(model => Model.userid)
+                    @Html.TextBoxFor(model => Model.userid, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => Model.userid, "", new { style = "color:red" })
+                 
+                    @Html.LabelFor(model => Model.password)
+                    @Html.TextBoxFor(model => Model.password, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => Model.password, "", new { style = "color:red" })
+                <br>
+                <input type="submit" class="form-control btn-warning" value="Login now">
+             }
+        </div>
+        <div class="col-sm-4"></div>
+    </div>
+</div>

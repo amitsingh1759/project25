@@ -1,0 +1,26 @@
+﻿@{
+    ViewBag.Title = "Update_contact";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+
+<h2 class="text-center panel-heading panel-primary">Update contact panel</h2>
+<hr style="background:teal;width:40%;height:3px" />
+<div class="col-sm-12">
+    <div class="col-sm-2"></div>
+    <form action="/Home/Update_contact" method="post">
+        <div class="col-sm-8 panel panel-info">
+            <div class="col-sm-2">
+                Contact Id
+                <input type="text" readonly name="txtid" class="form-control" value="@ViewBag.id" />
+            </div>
+            <div class="col-sm-9">
+                Name
+                <input type="text" name="txtname" class="form-control" value="@ViewBag.name" />
+            </div>
+            <div class="col-sm-6">
+                <input type="submit" class="form-control btn-info" value="Update Now" />
+            </div>
+        </div>
+    </form>
+    <div class="col-sm-2"></div>
+</div>

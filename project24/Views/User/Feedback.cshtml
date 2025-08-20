@@ -1,0 +1,91 @@
+﻿@{
+    ViewBag.Title = "Feedback";
+    Layout = "~/Views/Shared/UserMaster.cshtml";
+}
+
+<style>
+    .fa-star {
+        color: red;
+        font-size: 70px;
+        cursor: pointer;
+    }
+
+    #sp1, #sp2, #sp3, #sp4, #sp5 {
+        display: none;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        var total = "";
+        $("#s1").click(function () {
+            total = $("#sp1").text();
+            $("#s1").css("color", "blue");
+            $("input[name='txtrate']").val(total);
+            $("#s2,#s3,#s4,#s5").css("color", "red");
+        })
+        $("#s2").click(function () {
+            total = $("#sp2").text();
+            $("#sp1,#s2").css("color", "blue");
+            $("input[name='txtrate']").val(total);
+            $("#s3,#s4,#s5").css("color", "red");
+        })
+        $("#s3").click(function () {
+            total = $("#sp3").text();
+            $("#sp1,#s2,#s3").css("color", "blue");
+            $("input[name='txtrate']").val(total);
+            $("#s4,#s5").css("color", "red");
+        })
+        $("#s4").click(function () {
+            total = $("#sp4").text();
+            $("#sp1,#s2,#s3,#s4").css("color", "blue");
+            $("input[name='txtrate']").val(total);
+            $("#s5").css("color", "red");
+        })
+        $("#s5").click(function () {
+            total = $("#sp5").text();
+            $("#sp1,#s2,#s3,#s4,#s5").css("color", "blue");
+            $("input[name='txtrate']").val(total);
+        })
+        $("input[type='button']").click(function () {
+            var rate = $("input[name='txtrate']").val();
+            var msg = $("#txtmsg").val();
+            $.get('feed.jsp', { Rate: rate, Msg: msg }, function (responseText) {
+                alert(responseText);
+            })
+        })
+    })
+</script>
+
+<hr>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-4"></div>
+            <div class="col-sm-4 panel panel-body">
+                <h1>Rating and Review</h1><br>
+                <br>
+                Rate Now
+                <br>
+                <span class="fa fa-star" id="s1"></span>
+                <span class="fa fa-star" id="s2"></span>
+                <span class="fa fa-star" id="s3"></span>
+                <span class="fa fa-star" id="s4"></span>
+                <span class="fa fa-star" id="s5"></span>
+
+                <span class="fa fa-star" id="sp1">1</span>
+                <span class="fa fa-star" id="sp2">2</span>
+                <span class="fa fa-star" id="sp3">3</span>
+                <span class="fa fa-star" id="sp4">4</span>
+                <span class="fa fa-star" id="sp5">5</span>
+
+                <input type="hidden" name="txtrate">
+                Enter Review<br />
+                <textarea class="form-control" id="txtmsg" style="height:200px"></textarea> <br>
+                <input type="button" class="form-control" name="submit" value="Feedback Now">
+            </div>
+            <div class="col-sm-4"></div>
+        </div>
+    </div>
+</div>
+

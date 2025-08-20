@@ -1,0 +1,41 @@
+﻿@model project24.Models.Contact
+@{
+    ViewBag.Title = "ContactUs";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+
+<h2 class="panel panel-heading panel-primary text-center text-danger" style="text-shadow:2px 5px 2px teal">CONTACT US PANEL</h2>
+<hr style="height: 3px;background: forestgreen;width: 50%"><br /><br />
+    <div class="col-sm-12" style="min-height: 400px">
+       
+            <div class="col-sm-4"></div>
+            <div class="col-sm-4 panel-primary panel panel-body">
+                @using (Html.BeginForm("ContactUs", "Home", FormMethod.Post))
+                {
+                    @Html.LabelFor(model => Model.Name)
+                    @Html.TextBoxFor(model => Model.Name, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => Model.Name, "", new { style = "color:red" })
+
+                    @Html.LabelFor(model => Model.Email)
+                    @Html.TextBoxFor(model => Model.Email, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => Model.Email, "", new { style = "color:red" })
+
+                    @Html.LabelFor(model => Model.Mobile)
+                    @Html.TextBoxFor(model => Model.Mobile, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => Model.Mobile, "", new { style = "color:red" })
+
+                    @Html.LabelFor(model => Model.Message)
+                    @Html.TextBoxFor(model => Model.Message, new { @class = "form-control", style = "height:150px" })
+                    @Html.ValidationMessageFor(model => Model.Message, "", new { style = "color:red" })
+                    
+                    <input type="submit" value="Enquiry Now" class="form-control btn-info"/>
+                }
+            </div>
+            <div class="col-sm-4"></div>
+                
+        <h4>@ViewBag.msg</h4>
+            </div>
+   
+
+        
+   

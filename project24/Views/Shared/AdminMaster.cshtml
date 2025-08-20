@@ -1,0 +1,59 @@
+﻿
+<!DOCTYPE html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    <link href="~/Content/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/css/font-awesome.min.css" rel="stylesheet">
+    <script src="~/Content/js/jquery.js"></script>
+    <script src="~/Content/js/bootstrap.min.js"></script>
+    
+</head>
+<body>
+    <div class="container-fluid">
+        <!--code for header contain logo,title-->
+        <div class="col-sm-12">
+            <div class="col-sm-2">
+                <img src="" class="img img-responsive" style="height:80px" />
+            </div>
+            <div class="col-sm-8">
+                <img src="~/Content/img/IMG_20220823_221353.jpg" class="img img-responsive" />
+            </div>
+            <div class="col-sm-2" style="margin-top:1%">
+                <img src="" class="img img-responsive" style="height:80px" />
+            </div>
+        </div>
+    </div>
+    <!---End code for header contain logo,title---->
+    <!-----code for navbar------>
+    <div class="row menu">
+        <nav class="navbar navbar-inverse">
+            <div class="container-fluid">
+                <ul class="nav navbar-nav">
+                    <li class="active"><a href="#">DASHBOARD</a></li>
+                    <li><a href="ViewContact">VIEW CONTACT</a></li>
+                    <li><a href="/Admin/AddEvent">ADD EVENTS</a></li>
+                    <li><a href="/Admin/ViewLogin">VIEW LOGIN</a></li>
+                    <li><a href="#">VIEW FEEDBACK</a></li>
+                    <li><a href="ViewComplain">VIEW COMPLAIN</a></li>
+                    <li><a href="ViewRegistration">VIEW REGISTRATION</a></li>
+                    <li><a href="AChangePassword">CHANGE PASSWORD</a></li>
+                    <li><a href="Index">LOGOUT</a></li>
+                </ul>
+            </div>
+        </nav>
+
+    </div>
+    <!---End codee for navbar----->
+    <!---code for child pages----->
+    <div class="row main">
+        @RenderBody()
+    </div>
+    <!--End code for child page-->
+    <!--code for footer page-->
+    <div class="row footer">
+
+    </div>
+  </body>
+</html>

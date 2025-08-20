@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/css/font-awesome.min.css" rel="stylesheet">
+    <script src="~/Content/js/jquery.js"></script>
+    <script src="~/Content/js/bootstrap.min.js"></script>
+    <style>
+        .col-sm-3 {
+            min-height: 260px;
+            margin: 4%;
+            box-shadow: 2px 5px 15px 5px teal;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row" style="background: forestgreen;color: white;padding: .5%; font-size: 18px">
+            <marquee behavior="alternate"> Welcome in Agreeculture Growth in India portal</marquee>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-6">
+                    <img src="~/Content/img/IMG_20220823_221353.jpg"
+                         class="img img-responsive" style="height: 150px;width: 800px;margin-left: -30px">
+                </div>
+                <div class="col-sm-6">
+                    <a href="https://www.facebook.com/Agri.ind.in/"><span class="fa fa-facebook-square" style="font-size:60px; margin-top:20px;"></span></a>&nbsp;&nbsp;&nbsp;
+                    <a href="https://twitter.com/AgriGoI"><span class="fa fa-twitter-square" style="font-size:60px;"></span></a>&nbsp;&nbsp;&nbsp;
+                    <a href="https://www.instagram.com/agricultureworld/"><span class="fa fa-instagram" style="font-size:60px;"></span></a>&nbsp;&nbsp;&nbsp;
+                    <a href="https://www.youtube.com/c/DiscoverAgriculture/featured"><span class="fa fa-youtube-square" style="font-size:60px;"></span></a>&nbsp;&nbsp;&nbsp;
+                    <a href="https://whatsapp.com/dl"><span class="fa fa-whatsapp" style="font-size:60px;"></span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!---End code for header contain logo,title---->
+    <!-----code for navbar------>
+    <div class="row menu">
+        <nav class="navbar navbar-inverse">
+            <div class="container-fluid">
+                <ul class="nav navbar-nav">
+                    <li class="active"><a href="/Home/Index">HOME</a></li>
+                    <li><a href="/Home/AboutUs">ABOUT US</a></li>
+                    <li><a href="/Home/Gallery">GALLAERY</a></li>
+                    <li><a href="/Home/Events">EVENTS</a></li>
+                    <li><a href="/Home/ContactUs">CONTACT</a></li>
+                    <li><a href="/Home/Register">REGISTRATION</a></li>
+                    <li><a href="/Home/Login">LOGIN</a></li>
+                    <li><a href="/Admin/Index">GO TO ADMIN PANNEL</a></li>
+                    <li><a href="/user/Index">GO TO USER PANNEL</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+
+    <!---End codee for navbar----->
+    <!---code for child pages----->
+    
+    <!--End code for child page-->
+    <!--code for footer page-->
+    @RenderBody()
+    <div class="row footer">
+        <div class="row">
+            <div class="col-sm-12" style="background: greenyellow">
+                <div class="col-sm-6">
+                    <div class="col-sm-2"></div>
+                    <div class="col-sm-5">
+                        <br><br>
+                        <b>Agriculture cluster</b><br><br>
+                        <ul>
+                            <li>Uttar Pradesh
+                            <li>West Bengal
+                            <li>Madhay Pradesh
+                            <li>Karnataka
+                            <li>Maharashtra
+                            <li>Punjab
+                            <li>Rajasthan
+                            <li>Assam
+                        </ul>
+                    </div>
+                    <div class="col-sm-2"></div>
+                    <div class="col-sm-3">
+                         <div style="color: red;font-weight:bolder">Quick link</div><br>
+                        <ul>
+                            <li>
+                                <a href="/Home/Index">HOME</a>
+                            </li>
+                            <li>
+                                <a href="/Home/Gallery">GALLERY</a>
+                            </li>
+                            <li>
+                                <a href="/Home/AboutUs">About Us </a>
+                            </li>
+                            <li>
+                                <a href="/Home/Login">LOGIN</a>
+                            </li>
+                            <li>
+                                <a href="/Home/ContactUs"> CONTACT</a>
+                            </li>
+                            <li><a href="/Home/Register">REGISTRATION</a></li>
+                            <li><a href="/Home/Events">EVENTS</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="col-sm-1"></div>
+                    <div class="col-sm-5">
+                         <div style="color: red;font-weight:bolder">Our Service</div><br>
+                        Synthetic Biology Services<br>
+                        Molecular Biology Services<br>
+                        Custom Peptide Synthesis Service<br>
+                        Stem Cell Services<br>
+                        Assay Development & Labelling Services<br>
+                        Screening & Profiling<br>
+                        MyCustomQC Builder<br>
+                        Human Identification Professional Services<br>
+                    </div>
+                    <div class="col-sm-1"></div>
+                    <div class="col-sm-4">
+                        <div style="color: red;font-weight:bold">Industry Contact</div><br>
+                        <ul typeof="circle">
+                            <li>Department of Agriculture and Cooperation
+                            <li>National Dairy Development Board(NDDB)
+                            <li>National Horticulture Board(NHB)
+                            <li>National Oilseeds and Vegetable Oils Development Board(NOVOD)
+                            <li>Indian Council of Agricultural Research(ICAR)
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12" style="color: green;font-size: 25px;text-align: center;padding: 1%;background: yellow">
+                Design And Developed By Arcane Programming Infotech
+                <div class="copy-right" style="font-size: 15px;">
+                    <p>COPYRIGHT 2021 ALL RIGHTS RESERVED.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

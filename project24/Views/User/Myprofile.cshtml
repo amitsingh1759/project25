@@ -1,0 +1,47 @@
+﻿@model project24.Models.register
+@{
+    ViewBag.Title = "Myprofile";
+    Layout = "~/Views/Shared/UserMaster.cshtml";
+}
+@using System.Data;
+@using System.Data.SqlClient;
+@using project24.Models;
+
+<script>
+    $(document).ready(function () {
+        $(".form-control").attr("ReadOnly", true);
+        $(".btn-warning").hide();
+        $(".btn-info").click(function () {
+            $(".form-control").attr("ReadOnly", false);
+            $("input[name='txtemail']").attr("ReadOnly", true);
+            $(".btn-warning").show();
+            $(".btn-info").hide();
+        })
+    })
+</script>
+
+
+<h2 class="text-center text-primary">My Profile</h2>
+<hr style="height:3px;background:forestgreen;width:50%;"/>
+
+    <div class="col-sm-12">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-4">        
+            <form action="/User/Myprofile" method="post">
+                Your Name here
+                <input type="text" name="txtname" class="form-control" value="@ViewBag.name" />
+                Your Email here
+                <input type="email" readonly="readonly" name="txtemail" class="form-control" value="@ViewBag.email"/>
+                Your Mobile Here
+                <input type="text" name="txtmobile" class="form-control" value="@ViewBag.mobile"/>
+                Your Qualification
+                <input type="text" name="txtQuali" class="form-control" value="@ViewBag.qualification"/>
+                <br>
+                <input type="button" value="EDIT" class="btn btn-info">
+                <input type="submit" name="submit" value="UPDATE" class="btn btn-warning"/>
+                </form>
+             </div>
+                      
+          
+        <div class="col-sm-4"></div>
+    </div>

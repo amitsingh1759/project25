@@ -1,0 +1,18 @@
+﻿@{
+    ViewBag.Title = "Response";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+
+<h2>Response</h2>
+<div class="col-sm-4"></div>
+<div class="col-sm-4 panel panel-body panel-primary ">
+    <form action="/Admin/MyResponse" method="post">
+        <input type="hidden" id="txtid" readonly="readonly" value="@ViewBag.id" />
+        Enter Response Here
+        <textarea name="txtmessage" class="form-control" style="height:160px"></textarea><br />
+        <input type="submit" class="btn-info form-control" /><br />
+        <a href="#" class="btn btn-info">@ViewBag.msg</a>  
+    </form>
+</div>
+<div class="col-sm-4"></div>
+
